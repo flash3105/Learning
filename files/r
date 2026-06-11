@@ -1,0 +1,24 @@
+from rdkit import Chem
+from rdkit.Chem import AllChem, Draw
+import matplotlib.pyplot as plt
+
+smiles = "CC(=O)Oc1ccccc1C(=O)O"  # Aspirin
+mol = Chem.MolFromSmiles(smiles)
+
+# Generate Morgan fingerprint (radius=2, 2048 bits)
+fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius=2, nBits=2048)
+
+# Convert to list
+bits = list(fp)
+
+print(f"Total bits: {len(bits)}")
+print(f"Bits set to 1: {sum(bits)}")
+print(f"Sparsity: {sum(bits)/len(bits)*100:.2f}%")
+
+# Find which bits are set
+on_bits = [i for i, bit in enumerate(bits) if bit == 1]
+print(f"\nFirst 10 on-bits: {on_bits[:10]}")
+
+# Visualize the molecule
+img = Draw.MolToImage(mol, size=(400, 300))
+img

@@ -1,0 +1,455 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{caption}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes, positioning, decorations.pathmorphing}
+
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black,
+    citecolor=green!50!black
+}
+
+\definecolor{codongold}{RGB}{230,180,50}
+\definecolor{mrnablue}{RGB}{100,180,230}
+\definecolor{dnagreen}{RGB}{80,200,120}
+\definecolor{aminored}{RGB}{220,80,80}
+\definecolor{stopred}{RGB}{200,50,50}
+
+\title{%
+    \textbf{The Genetic Code and Protein Synthesis:}\\[0.4em]
+    \large A Molecular Foundation for Computational Biology\\
+    and Cheminformatics-Based Molecule Classification
+}
+\author{%
+    Computational Biology Research\\
+    \small \textit{Prepared for submission in molecular classification studies}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+%=============================================================================
+\section{Introduction}
+%=============================================================================
+
+The central dogma of molecular biology, first articulated by Francis Crick in 1958, 
+describes the directional flow of biological information within a living system. 
+At its core lies a two-stage information-transfer process: \textbf{transcription}, 
+in which the nucleotide sequence of a gene encoded in deoxyribonucleic acid (DNA) 
+is copied into messenger ribonucleic acid (mRNA); and \textbf{translation}, in which 
+the mRNA sequence is decoded by ribosomes to synthesise a specific polypeptide chain 
+(protein). The mapping between nucleotide triplets (codons) and amino acids constitutes 
+what is known as the \textit{genetic code}—a near-universal cipher used by virtually 
+all life on Earth.
+
+For computational biology and cheminformatics, a rigorous understanding of this pipeline 
+is indispensable. Proteins are the molecular machines of the cell; their three-dimensional 
+structures and chemical properties are the primary targets of drug discovery, enzyme 
+engineering, and molecular classification algorithms. The sequence of amino acids that 
+defines a protein—its \textit{primary structure}—is deterministically encoded by the 
+underlying genetic code. Consequently, sequence-to-function prediction, molecular graph 
+construction, and featurisation of biomolecules all trace back to the principles described 
+in this section.
+
+%=============================================================================
+\section{Genomic Organisation and Gene Structure}
+%=============================================================================
+
+\subsection{The Chromosome and the Gene}
+
+Eukaryotic genetic information is stored in chromosomes within the cell nucleus. A 
+chromosome consists of a long, tightly coiled DNA double helix complexed with histone 
+proteins to form chromatin. The full complement of chromosomes in an organism constitutes 
+its \textit{genome}. A \textbf{gene} is a discrete segment of chromosomal DNA that encodes 
+functional information—most often the sequence of a polypeptide, though some genes encode 
+structural or catalytic RNA molecules.
+
+Under the classical \textit{one gene–one polypeptide} hypothesis (Beadle and Tatum, 1941), 
+each gene encodes a single polypeptide chain. While modern genomics has revealed that 
+alternative splicing, post-translational modifications, and gene fusion events can produce 
+multiple protein products from a single locus, the one gene–one polypeptide relationship 
+remains the foundational conceptual framework.
+
+\subsection{DNA as a Double-Stranded Molecule}
+
+DNA is a biopolymer composed of four deoxyribonucleotide monomers, distinguished by 
+their nitrogenous bases:
+
+\begin{equation}
+    \mathcal{B}_{\text{DNA}} = \{ \text{Adenine (A)},\; \text{Thymine (T)},\; 
+    \text{Guanine (G)},\; \text{Cytosine (C)} \}
+\end{equation}
+
+The two strands of the double helix are antiparallel and held together by 
+Watson--Crick base pairing:
+\begin{equation}
+    \text{A} \longleftrightarrow \text{T} \quad (\text{2 hydrogen bonds}), \qquad
+    \text{G} \longleftrightarrow \text{C} \quad (\text{3 hydrogen bonds}).
+\end{equation}
+
+One strand—the \textbf{template strand} (antisense strand)—serves as the blueprint for 
+RNA synthesis. The other strand, complementary to the template, is the 
+\textbf{coding strand} (sense strand), whose sequence mirrors the mRNA produced 
+(with the substitution of uracil for thymine).
+
+%=============================================================================
+\section{Transcription: DNA $\rightarrow$ mRNA}
+%=============================================================================
+
+\subsection{Mechanism and Enzyme}
+
+Transcription is catalysed by the enzyme \textbf{RNA polymerase}, which binds to a 
+promoter region on the DNA and synthesises an mRNA molecule complementary to the template 
+strand in the $5' \to 3'$ direction. The overall reaction can be represented as:
+
+\begin{equation}
+    \underbrace{\text{DNA (template strand)}}_{\text{antisense, } 3' \to 5'} 
+    \xrightarrow{\;\text{RNA polymerase}\;} 
+    \underbrace{\text{mRNA}}_{\text{sense, } 5' \to 3'}
+\end{equation}
+
+\subsection{The RNA Alphabet}
+
+RNA differs from DNA in two key respects:
+\begin{enumerate}
+    \item The sugar moiety is ribose rather than 2'-deoxyribose.
+    \item The base \textbf{uracil (U)} replaces thymine (T), pairing with adenine.
+\end{enumerate}
+
+\begin{equation}
+    \mathcal{B}_{\text{RNA}} = \{ \text{A},\; \text{U},\; \text{G},\; \text{C} \}
+\end{equation}
+
+The base-pairing rule during transcription is therefore:
+\begin{equation}
+    \text{DNA template:}\quad 3'\text{-TAC\,CAA\,GGG\,TTC\,CAA\,CAG\,ATT-}5'
+\end{equation}
+\begin{equation}
+    \text{mRNA produced:}\quad 5'\text{-AUG\,GUU\,CCC\,AAG\,GUU\,GUC\,UAA-}3'
+\end{equation}
+
+This sequence will be used as the running example throughout this document.
+
+%=============================================================================
+\section{The Genetic Code}
+%=============================================================================
+
+\subsection{Codons and the Triplet Code}
+
+The mRNA sequence is read in non-overlapping triplets called \textbf{codons}. Each codon 
+specifies a single amino acid (or a stop signal). With four possible bases at each of 
+three positions, the total number of distinct codons is:
+
+\begin{equation}
+    4^3 = 64 \text{ codons}
+\end{equation}
+
+Since only 20 standard amino acids exist, the code is \textit{degenerate} (redundant): 
+multiple codons encode the same amino acid. This degeneracy is not random—synonymous 
+codons typically differ only in the third position (the \textit{wobble position}).
+
+\subsection{The Standard Genetic Code Table}
+
+Table~\ref{tab:genetic_code} presents the standard codon table. Codons are read from 
+the mRNA in the $5' \to 3'$ direction.
+
+\begin{table}[H]
+\centering
+\caption{The Standard Genetic Code. Codons are organised by first base (rows), 
+second base (columns), and third base (sub-rows). Stop codons are indicated in 
+\textcolor{stopred}{\textbf{red}}.}
+\label{tab:genetic_code}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{c|cccc|c}
+\toprule
+\multirow{2}{*}{\makecell{\textbf{1\textsuperscript{st} Base}\\(5' end)}} 
+& \multicolumn{4}{c|}{\textbf{2\textsuperscript{nd} Base in Codon}} 
+& \multirow{2}{*}{\makecell{\textbf{3\textsuperscript{rd} Base}\\(3' end)}} \\
+\cmidrule{2-5}
+ & \textbf{U} & \textbf{C} & \textbf{A} & \textbf{G} & \\
+\midrule
+\multirow{4}{*}{\textbf{U}} 
+ & Phe & Ser & Tyr & Cys & U \\
+ & Phe & Ser & Tyr & Cys & C \\
+ & Leu & Ser & \textcolor{stopred}{\textbf{STOP}} & \textcolor{stopred}{\textbf{STOP}} & A \\
+ & Leu & Ser & \textcolor{stopred}{\textbf{STOP}} & Trp & G \\
+\midrule
+\multirow{4}{*}{\textbf{C}} 
+ & Leu & Pro & His & Arg & U \\
+ & Leu & Pro & His & Arg & C \\
+ & Leu & Pro & Gln & Arg & A \\
+ & Leu & Pro & Gln & Arg & G \\
+\midrule
+\multirow{4}{*}{\textbf{A}} 
+ & Ile & Thr & Asn & Ser & U \\
+ & Ile & Thr & Asn & Ser & C \\
+ & Ile & Thr & Lys & Arg & A \\
+ & \textbf{Met}$^*$ & Thr & Lys & Arg & G \\
+\midrule
+\multirow{4}{*}{\textbf{G}} 
+ & Val & Ala & Asp & Gly & U \\
+ & Val & Ala & Asp & Gly & C \\
+ & Val & Ala & Glu & Gly & A \\
+ & Val & Ala & Glu & Gly & G \\
+\bottomrule
+\multicolumn{6}{l}{$^*$AUG encodes methionine and also serves as the universal \textbf{start codon}.}
+\end{tabular}
+\end{table}
+
+\subsection{Key Features of the Genetic Code}
+
+\begin{description}
+    \item[Universality.] With rare exceptions (e.g., mitochondrial genomes and some 
+    protists), the same codon table applies to all known life forms—an argument for 
+    common evolutionary ancestry.
+    
+    \item[Non-overlapping.] Each nucleotide belongs to exactly one codon; the reading 
+    frame is established at the start codon AUG.
+    
+    \item[Commaless.] There are no spacer nucleotides between codons.
+    
+    \item[Start codon.] AUG (encoding methionine, Met) is the universal initiation 
+    signal. It defines the reading frame for translation.
+    
+    \item[Stop codons.] Three codons—UAA, UAG, and UGA—do not encode amino acids. 
+    They signal termination of polypeptide synthesis.
+    
+    \item[Degeneracy.] 18 of the 20 amino acids are encoded by more than one codon. 
+    For example, leucine (Leu) is encoded by six codons: UUA, UUG, CUU, CUC, CUA, CUG.
+\end{description}
+
+\subsection{Worked Example: Decoding the Sample mRNA}
+
+Using the mRNA sequence derived above:
+\[
+5'\text{-\underline{AUG}\,\underline{GUU}\,\underline{CCC}\,\underline{AAG}\,
+\underline{GUU}\,\underline{GUC}\,\underline{UAA}-}3'
+\]
+
+Each codon is decoded as follows:
+
+\begin{table}[H]
+\centering
+\caption{Codon-by-codon translation of the example mRNA sequence.}
+\label{tab:example_decoding}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{clll}
+\toprule
+\textbf{Position} & \textbf{Codon} & \textbf{Amino Acid} & \textbf{Role} \\
+\midrule
+1 & AUG & Methionine (Met) & Start codon \\
+2 & GUU & Valine (Val)     & Elongation \\
+3 & CCC & Proline (Pro)    & Elongation \\
+4 & AAG & Lysine (Lys)     & Elongation \\
+5 & GUU & Valine (Val)     & Elongation \\
+6 & GUC & Valine (Val)     & Elongation \\
+7 & UAA & —               & \textcolor{stopred}{\textbf{Stop codon}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The resulting polypeptide is:
+\begin{equation}
+    \text{Met -- Val -- Pro -- Lys -- Val -- Val}
+    \quad (\text{hexapeptide, 6 residues})
+\end{equation}
+
+%=============================================================================
+\section{Translation: mRNA $\rightarrow$ Polypeptide}
+%=============================================================================
+
+\subsection{The Ribosome}
+
+Translation is carried out by the \textbf{ribosome}, a large ribonucleoprotein complex 
+composed of two subunits (small and large). The ribosome positions the mRNA and 
+catalyses the formation of peptide bonds between successive amino acids. It possesses 
+three functional sites:
+\begin{itemize}
+    \item \textbf{A site} (aminoacyl): accepts incoming aminoacyl-tRNA.
+    \item \textbf{P site} (peptidyl): holds the growing polypeptide chain.
+    \item \textbf{E site} (exit): releases the deacylated tRNA.
+\end{itemize}
+
+\subsection{Transfer RNA (tRNA) as the Adaptor Molecule}
+
+Transfer RNA molecules serve as physical adaptors between the codon language of nucleic 
+acids and the amino acid language of proteins. Each tRNA carries:
+\begin{enumerate}
+    \item A specific amino acid at its $3'$ CCA terminus.
+    \item An \textbf{anticodon} loop complementary to the cognate mRNA codon.
+\end{enumerate}
+
+The anticodon pairs with the mRNA codon via Watson--Crick base complementarity 
+(antiparallel, $3' \to 5'$).
+
+\subsection{Phases of Translation}
+
+\paragraph{Initiation.} The small ribosomal subunit binds the mRNA near the 5' cap 
+and scans for the start codon AUG. The initiator Met-tRNA occupies the P site, and 
+the large subunit joins to form the 80S initiation complex (eukaryotes).
+
+\paragraph{Elongation.} Aminoacyl-tRNAs enter the A site, codon recognition triggers 
+GTP hydrolysis, and the ribosomal peptidyl transferase centre catalyses peptide bond 
+formation. Translocation shifts the mRNA by one codon ($5' \to 3'$), advancing 
+the ribosome.
+
+\paragraph{Termination.} When a stop codon (UAA, UAG, UGA) enters the A site, 
+release factors (not tRNAs) bind and promote hydrolysis of the polypeptide from the 
+last tRNA, releasing the completed protein.
+
+%=============================================================================
+\section{Implications for Computational Biology and Molecule Classification}
+%=============================================================================
+
+\subsection{Sequence as a Feature Space}
+
+In computational biology, the primary amino acid sequence of a protein is commonly 
+represented as a string over a 20-character alphabet:
+\begin{equation}
+    \mathcal{A} = \{ \text{A, C, D, E, F, G, H, I, K, L, M, N, P, Q, R, S, T, V, W, Y} \}
+\end{equation}
+
+This discrete representation enables a wide array of machine learning approaches:
+\begin{itemize}
+    \item \textit{k}-mer frequency vectors for sequence classification.
+    \item Embedding via protein language models (e.g., ESM-2, ProtTrans).
+    \item Graph-based representations where nodes are residues and edges encode 
+    spatial or co-evolutionary contacts.
+\end{itemize}
+
+\subsection{From Genetic Code to Molecular Graph}
+
+Each amino acid has a well-defined chemical structure, charge state at physiological pH, 
+and set of functional groups. For cheminformatics-based classification:
+
+\begin{equation}
+    \text{Gene (DNA)} \xrightarrow{\text{transcription}} \text{mRNA} 
+    \xrightarrow{\text{translation}} \text{Amino acid sequence} 
+    \xrightarrow{\text{folding}} \text{3D protein structure} 
+    \xrightarrow{\text{featurisation}} \text{Molecular descriptor / graph}
+\end{equation}
+
+Molecular descriptors derived from protein sequences (e.g., physicochemical 
+properties, topological indices) feed directly into classification pipelines for 
+tasks such as:
+\begin{itemize}
+    \item Enzyme family prediction.
+    \item Protein--ligand binding affinity regression.
+    \item Functional annotation and GO term prediction.
+    \item Drug--target interaction networks.
+\end{itemize}
+
+\subsection{Degeneracy, Synonymous Mutations, and Sequence Diversity}
+
+The degeneracy of the genetic code has a profound implication for molecular diversity: 
+synonymous (silent) mutations change the DNA/mRNA sequence without altering the 
+amino acid sequence. This creates a many-to-one mapping from nucleotide space to 
+protein space. For classification purposes, this means:
+\begin{itemize}
+    \item Multiple DNA sequences can encode an identical protein (important for 
+    codon optimisation in synthetic biology).
+    \item Codon usage bias is an informative feature for species-level classification 
+    of genes.
+\end{itemize}
+
+\subsection{Stop Codon Detection as Sequence Parsing}
+
+In computational pipelines for open reading frame (ORF) detection, the genetic code 
+table serves as a look-up function $f: \{U,C,A,G\}^3 \to \mathcal{A} \cup \{\text{STOP}\}$. 
+Parsing an mRNA from the first AUG to the first in-frame stop codon yields the 
+ORF, whose length directly constrains the protein product's molecular weight:
+
+\begin{equation}
+    M_r \approx 110 \;\text{Da} \times N_{\text{residues}}
+\end{equation}
+
+where 110~Da is the average molecular weight per amino acid residue.
+
+%=============================================================================
+\section{Summary}
+%=============================================================================
+
+This section has systematically traced the flow of genetic information from chromosomal 
+DNA to functional polypeptide, with explicit attention to the mechanisms and molecular 
+actors involved. The key quantitative relationships are:
+\begin{itemize}
+    \item $4^3 = 64$ possible codons encode 20 amino acids plus 3 stop signals.
+    \item One start codon (AUG $\equiv$ Met) defines the reading frame.
+    \item RNA polymerase synthesises mRNA complementary to the DNA template strand, 
+    substituting U for T.
+    \item The ribosome translates mRNA into protein in the $5' \to 3'$ direction, 
+    adding one amino acid per codon.
+\end{itemize}
+
+For the computational biologist, this pipeline provides the mechanistic basis for 
+sequence-based feature engineering, molecular graph construction, and ultimately 
+for supervised and unsupervised classification of biological macromolecules. 
+Subsequent sections of this paper will build upon this foundation to describe 
+the three-dimensional structure of proteins and the computational methods used 
+to classify them by fold, function, and pharmacological relevance.
+
+%=============================================================================
+\begin{thebibliography}{9}
+%=============================================================================
+
+\bibitem{watson1953}
+Watson, J.\,D.\ \& Crick, F.\,H.\,C. (1953).
+\textit{Molecular structure of nucleic acids: A structure for deoxyribose nucleic acid}.
+Nature, \textbf{171}, 737--738.
+
+\bibitem{crick1958}
+Crick, F.\,H.\,C. (1958).
+\textit{On protein synthesis}.
+Symposia of the Society for Experimental Biology, \textbf{12}, 138--163.
+
+\bibitem{beadletatum1941}
+Beadle, G.\,W.\ \& Tatum, E.\,L. (1941).
+\textit{Genetic control of biochemical reactions in Neurospora}.
+Proceedings of the National Academy of Sciences, \textbf{27}(11), 499--506.
+
+\bibitem{nirenberg1961}
+Nirenberg, M.\,W.\ \& Matthaei, J.\,H. (1961).
+\textit{The dependence of cell-free protein synthesis in E.\ coli upon naturally occurring 
+or synthetic polyribonucleotides}.
+Proceedings of the National Academy of Sciences, \textbf{47}(10), 1588--1602.
+
+\bibitem{alberts2015}
+Alberts, B., Johnson, A., Lewis, J., Morgan, D., Raff, M., Roberts, K.\ \& Walter, P. (2015).
+\textit{Molecular Biology of the Cell} (6th ed.).
+Garland Science, New York.
+
+\bibitem{lesk2019}
+Lesk, A.\,M. (2019).
+\textit{Introduction to Bioinformatics} (4th ed.).
+Oxford University Press, Oxford.
+
+\end{thebibliography}
+
+\end{document}

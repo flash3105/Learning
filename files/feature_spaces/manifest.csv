@@ -1,0 +1,8 @@
+space_name,blocks,n_features,train_samples,test_samples,train_bbb_pos,test_bbb_pos,train_file,test_file
+full,morgan+desc+bigram,2317,1631,408,1248,312,full_train.csv,full_test.csv
+morgan_only,morgan,2048,1631,408,1248,312,morgan_only_train.csv,morgan_only_test.csv
+descriptors_only,desc,20,1631,408,1248,312,descriptors_only_train.csv,descriptors_only_test.csv
+bigrams_only,bigram,249,1631,408,1248,312,bigrams_only_train.csv,bigrams_only_test.csv
+morgan_descriptors,morgan+desc,2068,1631,408,1248,312,morgan_descriptors_train.csv,morgan_descriptors_test.csv
+morgan_bigrams,morgan+bigram,2297,1631,408,1248,312,morgan_bigrams_train.csv,morgan_bigrams_test.csv
+descriptors_bigrams,desc+bigram,269,1631,408,1248,312,descriptors_bigrams_train.csv,descriptors_bigrams_test.csv
